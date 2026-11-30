@@ -82,6 +82,11 @@ class PlaybackController(private val context: Context, private val item: Content
             try {
                 val source = repository.api.playback(item.id)
                 ensureActive()
+                val selected = PlaybackSourceSelector.select(source)
+                if (selected == null) {
+                    fail(PlaybackError.SOURCE_ERROR)
+                    return@launch
+                }
                 val factory = DefaultMediaSourceFactory(context)
                     .setDataSourceFactory(DefaultHttpDataSource.Factory().setConnectTimeoutMs(10_000).setReadTimeoutMs(15_000))
                     .setLoadErrorHandlingPolicy(DefaultLoadErrorHandlingPolicy(0))
@@ -91,10 +96,10 @@ class PlaybackController(private val context: Context, private val item: Content
                 created.addListener(listener)
                 created.setAudioAttributes(AudioAttributes.DEFAULT, true)
                 created.setHandleAudioBecomingNoisy(true)
-                created.setMediaItem(MediaItem.Builder().setUri(source.url).setMimeType(source.mimeType)
+                created.setMediaItem(MediaItem.Builder().setUri(selected.url).setMimeType(selected.mimeType)
                     .setMediaMetadata(MediaMetadata.Builder().setTitle(item.title).build()).build())
                 // Only the legacy MP4 demonstration loops. HLS/DASH live follows its manifest.
-                created.repeatMode = if(source.isLive && source.demo && source.mimeType == "video/mp4") Player.REPEAT_MODE_ONE else Player.REPEAT_MODE_OFF
+                created.repeatMode = if(source.isLive && source.demo && selected.mimeType == "video/mp4") Player.REPEAT_MODE_ONE else Player.REPEAT_MODE_OFF
                 if(!source.isLive) created.seekTo(position)
                 created.playWhenReady = shouldPlay
                 created.prepare()
