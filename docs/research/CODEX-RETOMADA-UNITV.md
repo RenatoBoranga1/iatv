@@ -4,6 +4,20 @@ Atualizado em 2026-11-30. Leia este arquivo antes de continuar em outro PC.
 
 ## Atualização prioritária — 2026-12-01
 
+Último avanço: sonda separada com.iatv.coreprobe instalada no Samsung, sem
+permissão INTERNET. O core ARM32 original carregou (CORE_LOADED), e a chamada
+diagnóstica local GetVersion retornou JSON com campos err/res. Valores não
+foram emitidos nem interpretados como autenticação bem-sucedida. Leia
+scripts/unitv-core-probe/README.md; as fontes estão preservadas nessa pasta.
+O aplicativo original não foi substituído. A rede voltou antes desta etapa.
+O ADB comum continua sem acesso à memória do UniTV: run-as nega por não ser
+debuggable; /proc/PID/maps retorna Permission denied; su não localizado.
+Não repetir essas verificações esperando capturar o contexto original.
+
+GetFileSize do ranger ARM64 dereferencia o primeiro argumento em offset 0xf8
+(instrução 0x4a47a4), reforçando que o contexto consumido é memória do processo,
+não uma URL ou ID que possa ser reutilizado diretamente entre aplicativos.
+
 Leia primeiro `unitv-native-and-cache-progress.md`: ele contém os avanços
 posteriores à descoberta de portas HTTP. Não reiniciar pelas sondagens à raiz.
 Depois leia `unitv-player-native-path.md`: há ligação explícita IJK → ranger
