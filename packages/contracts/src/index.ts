@@ -8,6 +8,10 @@ export interface ContentCard {
   durationMinutes: number;
   badge: string;
   playable: boolean;
+  displayNumber?: string;
+  catalogOrigin?: "unitv-visible-ui";
+  evidenceConfidence?: "observed-labels-only";
+  epgStatus?: "unknown";
 }
 export interface HomeSection {
   id: string;

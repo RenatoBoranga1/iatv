@@ -33,9 +33,9 @@ import kotlinx.coroutines.CancellationException
 }
 @Composable fun IaTvLiveCard(item: ContentCard, modifier: Modifier = Modifier, api: TvApi? = null, onClick: () -> Unit) {
     var programs by remember(item.id) { mutableStateOf<List<EpgProgram>>(emptyList()) }
-    var loading by remember(item.id) { mutableStateOf(api != null) }
+    var loading by remember(item.id) { mutableStateOf(api != null && item.epgStatus != "unknown") }
     LaunchedEffect(item.id, api) {
-        if (api != null) {
+        if (api != null && item.epgStatus != "unknown") {
             try { programs = api.epg(item.id) }
             catch (cancelled: CancellationException) { throw cancelled }
             catch (_: Exception) { programs = emptyList() }
@@ -59,14 +59,14 @@ import kotlinx.coroutines.CancellationException
         .border(if(focused) 2.dp else 1.dp,if(focused) IaTvColors.Cyan else IaTvColors.Border,IaTvShapes.Card)
         .background(IaTvColors.Surface,IaTvShapes.Card).clip(IaTvShapes.Card)
         .clickable(role=Role.Button,onClick=onClick)
-        .semantics(mergeDescendants=true) { contentDescription="${item.title}, ${item.category}" }) {
+        .semantics(mergeDescendants=true) { contentDescription="${item.channelLabel()}, ${item.category}, ${item.badge}" }) {
         Box(Modifier.fillMaxWidth().then(if(poster) Modifier.height(190.dp) else Modifier.aspectRatio(16f / 9f))) {
             IaTvBackdrop(Modifier.fillMaxSize(),id=item.id,thumbnail=true)
             Box(Modifier.fillMaxSize().background(Brush.verticalGradient(listOf(IaTvColors.Transparent,IaTvColors.Background.copy(alpha=.25f),IaTvColors.Background.copy(alpha=.98f)))))
-            if(item.kind=="channel" || item.badge.isNotBlank()) Text(if(item.kind=="channel") "AO VIVO • DEMO" else item.badge,
+            if(item.kind=="channel" || item.badge.isNotBlank()) Text(item.badge,
                 Modifier.align(Alignment.TopStart).padding(10.dp).background(if(item.kind=="channel") IaTvColors.Live else IaTvColors.Surface, IaTvShapes.Pill).padding(horizontal=6.dp,vertical=2.dp),style=MaterialTheme.typography.labelMedium,color=IaTvColors.Text,maxLines=1)
             Column(Modifier.align(Alignment.BottomStart).padding(10.dp),verticalArrangement=Arrangement.spacedBy(2.dp)) {
-                Text(item.title,style=MaterialTheme.typography.titleMedium,maxLines=if(poster) 2 else 1,overflow=TextOverflow.Ellipsis)
+                Text(item.channelLabel(),style=MaterialTheme.typography.titleMedium,maxLines=if(poster || item.kind=="channel") 2 else 1,overflow=TextOverflow.Ellipsis)
                 Text(item.category,style=MaterialTheme.typography.labelMedium,color=IaTvColors.Muted,maxLines=1,overflow=TextOverflow.Ellipsis)
             }
         }

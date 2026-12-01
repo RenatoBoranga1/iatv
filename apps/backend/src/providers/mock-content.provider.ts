@@ -6,7 +6,7 @@ import { ContentProvider, ProviderContext, ProviderSession } from "./content-pro
 export class MockContentProvider implements ContentProvider {
   constructor(private catalog: CatalogService, private live: MockLiveTvProvider) {}
   async authenticate(): Promise<ProviderSession> { return { provider: "mock" }; }
-  async getLiveCategories() { return (await this.live.getCategories()).map(name => ({ id: name, name })); }
+  async getLiveCategories() { return [...new Set((await this.catalog.all()).filter(c => c.kind === "channel").map(c => c.category))].map(name => ({ id: name, name })); }
   async getLiveChannels(_context: ProviderContext, categoryId?: string) {
     return (await this.catalog.all()).filter(c => c.kind === "channel" && (!categoryId || c.category === categoryId));
   }

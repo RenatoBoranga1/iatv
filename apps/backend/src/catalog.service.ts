@@ -1,6 +1,7 @@
 import { Inject, Injectable, NotFoundException } from "@nestjs/common";
 import { ContentCard, HomeResponse } from "@iatv/contracts";
 import { Database } from "./database";
+import { observedChannels } from "./providers/observed-channels.generated";
 import {
   catalog,
   MockSportsProvider,
@@ -15,12 +16,12 @@ export class CatalogService {
     @Inject(MockSportsProvider) private sports: MockSportsProvider,
   ) {}
   async all(): Promise<ContentCard[]> {
-    if (process.env.DATA_MODE === "mock") return catalog;
-    return this.db.content.findMany({ orderBy: { id: "asc" } }) as Promise<
-      ContentCard[]
-    >;
+    const base = process.env.DATA_MODE === "mock" ? catalog : await this.db.content.findMany({ orderBy: { id: "asc" } });
+    return [...base, ...observedChannels];
   }
   async get(id: string) {
+    const observed = observedChannels.find(c => c.id === id);
+    if (observed) return observed;
     const item = process.env.DATA_MODE === "mock" ? catalog.find((c) => c.id === id) : await this.db.content.findUnique({ where: { id } });
     if (!item) throw new NotFoundException("Conteúdo não encontrado.");
     return item;

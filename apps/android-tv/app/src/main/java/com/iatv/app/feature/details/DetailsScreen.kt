@@ -23,14 +23,14 @@ import kotlinx.coroutines.CancellationException
     LaunchedEffect(item.id) { withFrameNanos {}; actionFocus.requestFocus() }
     var favorite by remember(item.id) { mutableStateOf(item.id in store.favorites()) }
     var epg by remember(item.id) { mutableStateOf<List<EpgProgram>>(emptyList()) }
-    LaunchedEffect(item.id) { if(item.kind=="channel") try { epg=store.api.epg(item.id) } catch(cancelled: CancellationException){throw cancelled} catch(_:Exception){epg=emptyList()} }
+    LaunchedEffect(item.id) { if(item.kind=="channel" && item.epgStatus!="unknown") try { epg=store.api.epg(item.id) } catch(cancelled: CancellationException){throw cancelled} catch(_:Exception){epg=emptyList()} }
     Box(Modifier.fillMaxSize()) {
         IaTvBackdrop(Modifier.fillMaxWidth().height(300.dp),id=item.id)
         Box(Modifier.fillMaxSize().background(Brush.horizontalGradient(listOf(IaTvColors.Background,IaTvColors.Background.copy(alpha=.93f),IaTvColors.Background.copy(alpha=.3f)))))
         Box(Modifier.fillMaxSize().background(Brush.verticalGradient(listOf(IaTvColors.Transparent,IaTvColors.Transparent,IaTvColors.Background))))
         LazyColumn(contentPadding=PaddingValues(16.dp),verticalArrangement=Arrangement.spacedBy(12.dp)) {
             item { IaTvBadge(item.badge) }
-            item { Text(item.title,style=MaterialTheme.typography.displaySmall,modifier=Modifier.fillMaxWidth(.8f)) }
+            item { Text(item.channelLabel(),style=MaterialTheme.typography.displaySmall,modifier=Modifier.fillMaxWidth(.8f)) }
             item { Text("${item.category}${if(item.durationMinutes>0) "  •  ${item.durationMinutes} min" else ""}",color=IaTvColors.Cyan) }
             item { Text(item.overview,style=MaterialTheme.typography.bodyLarge,color=IaTvColors.Muted,modifier=Modifier.fillMaxWidth(.78f)) }
             item { Row(horizontalArrangement=Arrangement.spacedBy(12.dp)) {

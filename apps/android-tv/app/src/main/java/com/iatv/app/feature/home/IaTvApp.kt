@@ -78,7 +78,8 @@ private val scrollSaver=mapSaver(
             else if(page=="Configurações") SettingsScreen(model.repository.api)
             else {
                 val hero=if(page=="Início") featuredContent(state.sections) else null
-                val sections=if(page=="Busca" || page=="TV ao Vivo") state.sections.map { it.copy(items=filterCatalog(it.items,filter,page=="TV ao Vivo")) }
+                val sections=if(page=="TV ao Vivo") state.sections.map { it.copy(items=filterLiveCatalog(it.items,filter,query,model.repository.favorites())) }
+                    else if(page=="Busca") state.sections.map { it.copy(items=filterCatalog(it.items,filter)) }
                     else if(page=="Início") state.sections.sortedBy { listOf("live","movies","series","continue","recommended","trending","sports","youtube","favorites").indexOf(it.id).let { index -> if(index<0) Int.MAX_VALUE else index } }
                     else state.sections
                 LazyColumn(state=scrollStates.getOrPut("vertical/$page") { LazyListState() },contentPadding=PaddingValues(bottom=32.dp,top=8.dp),verticalArrangement=Arrangement.spacedBy(14.dp)) {
@@ -92,11 +93,12 @@ private val scrollSaver=mapSaver(
                     else if(page!="Início") item(key="title") {
                         Column(verticalArrangement=Arrangement.spacedBy(6.dp)) {
                             Text(page,style=MaterialTheme.typography.headlineLarge)
-                            Text(when(page){"TV ao Vivo"->"Entre na programação. Descubra o que está no ar.";"Minha Lista"->"Tudo o que você guardou para depois.";"Jogos do Dia"->"Acompanhe a agenda dos seus próximos jogos.";else->"Histórias e descobertas para o seu momento."},color=IaTvColors.Muted)
+                            Text(when(page){"TV ao Vivo"->"Catálogo observado • Reprodução disponível somente com fonte validada.";"Minha Lista"->"Tudo o que você guardou para depois.";"Jogos do Dia"->"Acompanhe a agenda dos seus próximos jogos.";else->"Histórias e descobertas para o seu momento."},color=IaTvColors.Muted)
+                            if(page=="TV ao Vivo") SearchHeader(query,{query=it.take(120)},{})
                         }
                     }
                     if(page=="Busca" || page=="TV ao Vivo") item(key="filters") {
-                        IaTvFilters(if(page=="Busca") searchFilters else liveFilters,filter) { filter=it }
+                        IaTvFilters(if(page=="Busca") searchFilters else liveFilters(state.sections.flatMap { it.items }),filter) { filter=it }
                     }
                     if(page=="Jogos do Dia") item(key="date") { Row(horizontalArrangement=Arrangement.spacedBy(12.dp)) {
                         IaTvActionButton("Dia anterior",{date=LocalDate.parse(date).minusDays(1).toString();load()})

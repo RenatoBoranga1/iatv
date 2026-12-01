@@ -1,6 +1,10 @@
 package com.iatv.app.core.model
 data class ContentCard(val id: String, val kind: String, val title: String, val overview: String, val category: String, val durationMinutes: Int, val badge: String, val playable: Boolean,
-    val posterUrl: String? = null, val backdropUrl: String? = null, val logoUrl: String? = null, val thumbnailUrl: String? = null)
+    val posterUrl: String? = null, val backdropUrl: String? = null, val logoUrl: String? = null, val thumbnailUrl: String? = null,
+    val displayNumber: String? = null, val catalogOrigin: String? = null,
+    val evidenceConfidence: String? = null, val epgStatus: String? = null)
+
+fun ContentCard.channelLabel(): String = if (kind == "channel" && !displayNumber.isNullOrBlank()) "$displayNumber • $title" else title
 data class HomeSection(val id: String, val title: String, val items: List<ContentCard>)
 data class HomeResponse(val greeting: String, val sections: List<HomeSection>, val mock: Boolean)
 data class AssistantResponse(val message: String, val intent: String, val cards: List<ContentCard>, val mock: Boolean)

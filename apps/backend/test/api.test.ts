@@ -25,6 +25,23 @@ before(async () => {
   await app.init();
 });
 after(async () => app?.close());
+test("observed catalog exposes 358 channels without granting playback or guessing EPG", async () => {
+  const response = await request(app.getHttpServer()).get("/v1/catalog").expect(200);
+  const channels = response.body.filter((c: { catalogOrigin?: string }) => c.catalogOrigin === "unitv-visible-ui");
+  assert.equal(channels.length, 358);
+  assert.equal(new Set(channels.map((c: { id: string }) => c.id)).size, 358);
+  assert.ok(channels.every((c: { playable: boolean; epgStatus: string }) => !c.playable && c.epgStatus === "unknown"));
+  const channel = channels.find((c: { title: string }) => c.title === "007 Coleção");
+  const detail = await request(app.getHttpServer()).get(`/v1/catalog/${channel.id}`).expect(200);
+  assert.equal(detail.body.displayNumber, "297");
+  const epg = await request(app.getHttpServer()).get(`/v1/live/${channel.id}/epg`).expect(200);
+  assert.deepEqual(epg.body, []);
+  await request(app.getHttpServer()).get(`/v1/playback/${channel.id}`).expect(503);
+  const search = await request(app.getHttpServer()).get("/v1/search").query({ q: "007 colecao" }).expect(200);
+  assert.ok(search.body.some((c: { id: string }) => c.id === channel.id));
+  const categories = await request(app.getHttpServer()).get("/v1/live/categories").expect(200);
+  assert.ok(categories.body.includes("Categoria desconhecida"));
+});
 test("home contém carrosséis com identificadores estáveis", async () => {
   const r = await request(app.getHttpServer()).get("/v1/home").expect(200);
   assert.equal(r.body.mock, true);
