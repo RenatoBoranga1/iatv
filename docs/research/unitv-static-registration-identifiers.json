@@ -1,0 +1,17 @@
+{
+  "initializer": "registration",
+  "modifiedBytes": 27,
+  "staticIdentifiers": [
+    {
+      "name": "com/titan/ranger/NativeJni",
+      "virtualAddress": "0x8d7db0"
+    }
+  ],
+  "jniDescriptors": [],
+  "nativeBinding": {
+    "method": "Call",
+    "descriptor": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "function": "0x3c0178",
+    "table": "0x8d75c8"
+  }
+}

@@ -76,3 +76,42 @@ Bloqueio atual: falta correlação observável entre o canal selecionado, seu
 resource e a entrada efetiva do player. O shell normal não tem acesso aos
 descritores privados do processo e o app não permite run-as. Não foi feita
 tentativa de root, alteração do APK ou captura de credenciais.
+
+## Continuação — identificação HTTP do ranger
+
+Na nova consulta, o UID foi novamente obtido dos metadados do pacote antes
+de filtrar os sockets. Os listeners mudaram para 48493, 35096, 39900 (TCP)
+e 52584 (TCP6), reforçando que não devem ser fixados no provider.
+
+Teste limitado `GET / HTTP/1.1`, Host localhost, leitura máxima de 16 KiB,
+timeout de leitura de 2 segundos, sem persistir respostas:
+
+| Porta | Status | Evidência sanitizada |
+| --- | --- | --- |
+| 48493 | 400 | Marcador ranger no cabeçalho Server |
+| 35096 | 400 | Marcador ranger no cabeçalho Server |
+| 39900 | Sem resposta no prazo | Protocolo não determinado |
+| 52584 | 200 | Content-Type text/html; sem marcador ranger |
+
+Uma segunda consulta confirmou que ranger aparece especificamente no
+cabeçalho Server das duas respostas 400. Isso associa os listeners a um
+serviço que se identifica como ranger; não identifica a função de cada porta,
+o resource necessário ou a requisição usada pelo player. Não foram observados
+marcadores de playlist HLS/DASH nem links na resposta limitada à raiz.
+O Content-Type HTML da outra porta não prova um painel ou catálogo.
+
+A interface continuou mostrando SBT HD selecionado, agora com EPG Marisol,
+14:45–15:30. A lista visível continha A FAZENDA 18 SINAL 1 a 6 e SINAL MOSAICO;
+isso é outra amostra da interface, sem IDs de backend ou fontes recuperadas.
+Não houve troca de canal feita pelo agente nesta etapa.
+
+Uma amostra de até 1.500 linhas restrita ao PID continha 26 ocorrências de
+ijk e nenhuma de ranger, first-frame, avformat, localhost, 127.0.0.1, m3u8,
+resource ou kcptun. Ausência nessa janela não comprova ausência funcional.
+Strings ARM também expõem uma assinatura JNI que recebe duas Strings e
+retorna String; não foi identificado o nome do método ou seu contrato.
+
+Estado da cadeia: canal selecionado confirmado; serviço HTTP local com
+identificação ranger confirmado; elo canal/resource/requisição real ainda
+desconhecido; fonte/MIME de vídeo e primeiro frame técnico não recuperados.
+Todos os encaminhamentos ADB desta etapa foram removidos em finally.

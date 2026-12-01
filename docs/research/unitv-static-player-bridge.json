@@ -1,0 +1,31 @@
+{
+  "sha256": "4e3f9c77ccc6920cc3b079dc985e0252bec8cca7df17d5dcb683b8e51d408d86",
+  "candidateOptions": [
+    {
+      "name": "max-buffer-audio-tracks",
+      "fieldOffset": "0x688",
+      "type": 1,
+      "tableAddress": "0x4b5b0"
+    },
+    {
+      "name": "live_mode",
+      "fieldOffset": "0x68c",
+      "type": 1,
+      "tableAddress": "0x4b5f0"
+    },
+    {
+      "name": "avio",
+      "fieldOffset": "0x6a4",
+      "type": 1,
+      "tableAddress": "0x4b630"
+    }
+  ],
+  "nativeMethods": [
+    {
+      "name": "_setSharedBuffer",
+      "descriptor": "(J)V",
+      "function": "0x335c4",
+      "tableAddress": "0x4eb48"
+    }
+  ]
+}

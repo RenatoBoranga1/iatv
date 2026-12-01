@@ -1,0 +1,33 @@
+{
+  "initializer": "jni",
+  "modifiedBytes": 320,
+  "staticIdentifiers": [
+    {
+      "name": "Callback",
+      "virtualAddress": "0x8d7ca8"
+    },
+    {
+      "name": "com/titan/ranger/JniHandler",
+      "virtualAddress": "0x8d7c80"
+    },
+    {
+      "name": "Ranger",
+      "virtualAddress": "0x8d7c5c"
+    }
+  ],
+  "jniDescriptors": [
+    {
+      "virtualAddress": "0x8d7c9c",
+      "descriptor": "<init>"
+    },
+    {
+      "virtualAddress": "0x8d7ca4",
+      "descriptor": "()V"
+    },
+    {
+      "virtualAddress": "0x8d7cc0",
+      "descriptor": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;"
+    }
+  ],
+  "nativeBinding": null
+}

@@ -1,0 +1,104 @@
+{
+  "initializer": "dispatcher",
+  "modifiedBytes": 347,
+  "staticIdentifiers": [
+    {
+      "name": "body",
+      "virtualAddress": "0x9071a4"
+    },
+    {
+      "name": "CancelHttp",
+      "virtualAddress": "0x9071b0"
+    },
+    {
+      "name": "data",
+      "virtualAddress": "0x907178"
+    },
+    {
+      "name": "DoHttp",
+      "virtualAddress": "0x9070e4"
+    },
+    {
+      "name": "extra",
+      "virtualAddress": "0x9070cc"
+    },
+    {
+      "name": "Get",
+      "virtualAddress": "0x9070e0"
+    },
+    {
+      "name": "GetDebugInfo",
+      "virtualAddress": "0x90706c"
+    },
+    {
+      "name": "GetStatus",
+      "virtualAddress": "0x907118"
+    },
+    {
+      "name": "GetVersion",
+      "virtualAddress": "0x907054"
+    },
+    {
+      "name": "GetWallTime",
+      "virtualAddress": "0x907060"
+    },
+    {
+      "name": "headers",
+      "virtualAddress": "0x90719c"
+    },
+    {
+      "name": "Init",
+      "virtualAddress": "0x90704c"
+    },
+    {
+      "name": "instance",
+      "virtualAddress": "0x907124"
+    },
+    {
+      "name": "method",
+      "virtualAddress": "0x90718c"
+    },
+    {
+      "name": "name",
+      "virtualAddress": "0x907130"
+    },
+    {
+      "name": "OnPlayBuffer",
+      "virtualAddress": "0x9070ec"
+    },
+    {
+      "name": "PrepareCast",
+      "virtualAddress": "0x907138"
+    },
+    {
+      "name": "PrepareFile",
+      "virtualAddress": "0x907154"
+    },
+    {
+      "name": "PrepareProgram",
+      "virtualAddress": "0x907144"
+    },
+    {
+      "name": "session",
+      "virtualAddress": "0x907194"
+    },
+    {
+      "name": "StopCast",
+      "virtualAddress": "0x907160"
+    },
+    {
+      "name": "StopFile",
+      "virtualAddress": "0x907180"
+    },
+    {
+      "name": "StopProgram",
+      "virtualAddress": "0x90716c"
+    },
+    {
+      "name": "url",
+      "virtualAddress": "0x9071ac"
+    }
+  ],
+  "jniDescriptors": [],
+  "nativeBinding": null
+}

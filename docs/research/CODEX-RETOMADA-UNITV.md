@@ -2,6 +2,34 @@
 
 Atualizado em 2026-11-30. Leia este arquivo antes de continuar em outro PC.
 
+## Atualização prioritária — 2026-12-01
+
+Leia primeiro `unitv-native-and-cache-progress.md`: ele contém os avanços
+posteriores à descoberta de portas HTTP. Não reiniciar pelas sondagens à raiz.
+Depois leia `unitv-player-native-path.md`: há ligação explícita IJK → ranger
+via dlopen/dlsym e `_setSharedBuffer(long)`, ainda sem argumentos reais.
+
+- Biblioteca ARM64 descompactada com teste de integridade UPX aprovado.
+- Scripts reproduzíveis de preparação e análise; binário fica ignorado em
+  runtime-private e deve ser recriado no outro PC a partir do APK original.
+- Classe `com/titan/ranger/NativeJni`, método Call(String,String):String.
+- Ponte de retorno `com/titan/ranger/JniHandler.Callback(String,String):String`.
+- Dispatcher com PrepareProgram/StopProgram, entre outros identificadores.
+- 358 entradas de UI salvas em CSV, ainda parciais e sem fontes de vídeo.
+- Banco EPG consultado em RAM: 408 códigos distintos, 2.856 registros.
+- Cache de catálogo tem HEX → Base64 → binário ainda não interpretado.
+- Player possui opções live_mode/avio e leitura nativa via Read/ReadAtOffset.
+- APK original saiu de Downloads; recuperado do aparelho para
+  runtime-private/unitv-installed.apk, com SHA-256 idêntico. Esse arquivo NÃO
+  é versionado. Copiar o APK original de forma privada ou recuperá-lo do
+  aparelho com pm path + adb pull para retomar em outro computador.
+- Coleta UI em 2026-12-01 parou corretamente porque a lista não estava visível.
+- Não existe integração UniTV funcional na IA TV ainda. Não transformar
+  esses identificadores estáticos em endpoints ou payloads presumidos.
+
+Próximo foco: ligação de dados Java/cache → NativeJni.Call → callback →
+recurso efetivo. Os relatórios JSON registram endereços e assinaturas verificadas.
+
 ## Pedido e limites
 
 O operador informa ser responsável pela UniTV e autoriza analisar seu APK
@@ -58,6 +86,19 @@ de `/proc/<pid>/fd` negada. Não houve root nem modificação do APK.
 
 ## Próxima sequência útil
 
+Atualização da continuação: duas portas dinâmicas (48493 e 35096 na amostra)
+responderam HTTP 400 com ranger no cabeçalho Server. Isso é evidência de runtime
+mais forte que apenas a biblioteca no APK. GET / não revelou catálogo ou
+playlist. Não repetir sondagens à raiz esperando obter uma fonte: o próximo
+elo necessário é a requisição efetiva canal/resource usada pelo player.
+Ver detalhes no fim do relatório runtime. SBT HD continuava selecionado.
+
+O commit local 76b198f contém a primeira versão destes documentos. Seu push
+foi bloqueado pela revisão automática porque o repositório é público e não
+há autorização específica para divulgar os relatórios de engenharia reversa.
+Não contornar o bloqueio nem presumir que estes arquivos chegaram ao GitHub.
+Esta continuação também permanece local até resolver essa publicação.
+
 1. Conferir Git, hash do APK e `adb devices`; descobrir serial localmente,
    sem gravá-lo nos documentos. Confirmar app instalado/processo em execução.
 2. Descobrir UID atual com metadados do pacote; não reutilizar cegamente
@@ -86,8 +127,9 @@ ADB permanente nesta investigação.
 
 > Continue a investigação autorizada IA TV/UniTV na branch
 > feature/playback-source-contract-hardening do repositório RenatoBoranga1/iatv.
-> Leia docs/research/CODEX-RETOMADA-UNITV.md e os dois relatórios referenciados.
+> Leia docs/research/CODEX-RETOMADA-UNITV.md e unitv-native-and-cache-progress.md.
 > Confirme Git e o Samsung conectado antes de agir. Tenho apenas o APK;
 > preserve a sessão do aparelho. Não use D:, não exponha credenciais e não
-> invente contratos. Continue da descoberta dos serviços HTTP locais até
-> conseguir correlacionar canal/resource/core/fonte real, registrando limites.
+> invente contratos. Retome da ponte NativeJni.Call/JniHandler.Callback e do
+> dispatcher PrepareProgram, já identificados na biblioteca ARM64 descompactada.
+> Correlacione canal/cache/resource/core/fonte real, registrando os limites.

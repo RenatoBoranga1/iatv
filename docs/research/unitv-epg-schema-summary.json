@@ -1,0 +1,82 @@
+{
+  "byteLength": 22126592,
+  "quickCheckOk": true,
+  "schema": [
+    {
+      "table": "android_metadata",
+      "columns": [
+        {
+          "name": "locale",
+          "type": "TEXT"
+        }
+      ]
+    },
+    {
+      "table": "channel_epg",
+      "columns": [
+        {
+          "name": "id",
+          "type": "INTEGER"
+        },
+        {
+          "name": "channel_code",
+          "type": "TEXT"
+        },
+        {
+          "name": "epg_date",
+          "type": "TEXT"
+        },
+        {
+          "name": "epg_json",
+          "type": "TEXT"
+        }
+      ]
+    }
+  ],
+  "counts": {
+    "epgRows": 2856,
+    "distinctChannelCodes": 408
+  },
+  "codeKinds": [
+    {
+      "length": 32,
+      "numeric": false,
+      "uuid": false,
+      "humanName": false
+    },
+    {
+      "length": 32,
+      "numeric": false,
+      "uuid": false,
+      "humanName": false
+    },
+    {
+      "length": 32,
+      "numeric": false,
+      "uuid": false,
+      "humanName": false
+    },
+    {
+      "length": 32,
+      "numeric": false,
+      "uuid": false,
+      "humanName": false
+    },
+    {
+      "length": 32,
+      "numeric": false,
+      "uuid": false,
+      "humanName": false
+    }
+  ],
+  "epgShape": {
+    "type": "array",
+    "sampleLength": 29,
+    "itemKeys": [
+      "endTime",
+      "programName",
+      "remark",
+      "startTime"
+    ]
+  }
+}
